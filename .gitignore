@@ -1,0 +1,7 @@
+config.php
+smtp_config.php
+oauth_config.php
+schema.sql
+uploads/
+.vscode/
+.env

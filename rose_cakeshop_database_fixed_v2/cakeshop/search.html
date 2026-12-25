@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Bakery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="shop.css">
+
+<style>
+body {
+    margin: 0;
+    background: #fde4ec;
+    font-family: 'Poppins', sans-serif;
+}
+
+.search-box {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 15px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.scene {
+    width: 100%;
+    height: 350px;
+    perspective: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel {
+    width: 300px;
+    height: 250px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel img {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    left: 50px;
+    top: 20px;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,0.2));
+}
+
+.img1 { transform: rotateY(0deg) translateZ(400px); }
+.img2 { transform: rotateY(60deg) translateZ(400px); }
+.img3 { transform: rotateY(120deg) translateZ(400px); }
+.img4 { transform: rotateY(180deg) translateZ(400px); }
+.img5 { transform: rotateY(240deg) translateZ(400px); }
+.img6 { transform: rotateY(300deg) translateZ(400px); }
+
+.results {
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2>My Cart</h2>
+        <span class="close-cart" onclick="closeCart()">×</span>
+    </div>
+
+    <div class="cart-body">
+      
+
+        <div id="cartItems"></div>
+
+    </div>
+</div>
+
+<nav>
+   <a href="P.HTML" class="logo" style="text-decoration: none;">Rosé</a>
+
+    <ul>
+        <li><a href="welcome.php">Home</a></li>
+        <li><a href="categories.php">Shop</a></li>
+        <li><a href="about.php">About</a></li>
+        <li><a href="contact.php">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <a href="login.php" class="login-btn">Login</a>
+
+        <a href="#" class="cart-icon" onclick="openCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count">0</span>
+        </a>
+    </div>
+</nav>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search cakes...">
+</div>
+
+<div class="scene">
+    <div class="carousel" id="carousel">
+        <img src="imeges/pngkey.com-galaxy-png-77025.png" class="img1" data-name="chocolate">
+        <img src="imeges/pngkey.com-cupcake-png-376234.png" class="img2" data-name="strawberry">
+        <img src="imeges/pngkey.com-hot-chocolate-png-733087.png" class="img3" data-name="vanilla">
+        <img src="imeges/32-329790_dozen-purple-rose-cupcake-box-cupcake.png" class="img4" data-name="rainbow">
+        <img src="imeges/pngkey.com-cupcakes-png-1676248.png" class="img5" data-name="chocolate">
+        <img src="imeges/pngkey.com-cup-cake-png-2039517.png" class="img6" data-name="strawberry">
+    </div>
+</div>
+
+<div class="results" id="results"></div>
+
+<footer>
+    <div class="footer-column">
+        <h3>SERVICES</h3>
+        <ul>
+            <li>Wishlist</li>
+            <li>How To Order</li>
+            <li>Our Story</li>
+            <li>Privacy Policy</li>
+            <li>Terms And Conditions</li>
+        </ul>
+    </div>
+
+    <div class="footer-column">
+        <h3>SUPPORT</h3>
+        <ul>
+            <li>Contact</li>
+            <li>Our Branches</li>
+            <li>About</li>
+            <li>Careers</li>
+        </ul>
+    </div>
+
+    <div class="footer-column">
+    <h3 style="color: #ec0e58;">PAYMENT METHODS</h3>
+    <div class="payments">
+        <span class="pay-btn mastercard">MasterCard</span>
+        <span class="pay-btn paypal">PayPal</span>
+    </div>
+</div>
+</footer>
+
+<script src="cart.js"></script>
+
+<script>
+let carousel = document.getElementById("carousel");
+let angle = 0;
+let isDown = false;
+let startX;
+const step = 60;
+
+document.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.clientX;
+});
+
+document.addEventListener("mouseup", (e) => {
+    if (!isDown) return;
+    isDown = false;
+    let move = e.clientX - startX;
+    if (move > 50) angle += step;
+    else if (move < -50) angle -= step;
+    carousel.style.transform = `rotateY(${angle}deg)`;
+});
+
+const searchMap = [
+    { key: "girl", url: "category.php?type=girl" },
+    { key: "boy", url: "category.php?type=boy" },
+    { key: "wedding", url: "category.php?type=wedding" },
+    { key: "grad", url: "category.php?type=graduation" },
+    { key: "ready", url: "category.php?type=ready" },
+    { key: "other", url: "category.php?type=other" },
+    { key: "dessert", url: "category.php?type=dessert" }
+];
+
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        let value = searchInput.value.toLowerCase().trim();
+        let found = searchMap.find(item => value.includes(item.key));
+
+        if (found) {
+            window.location.href = found.url;
+        } else {
+            alert("Category not found!");
+        }
+    }
+});
+</script>
+
+</body>
+</html>
