@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       'INSERT INTO orders (user_id, customer_name, email, phone, city, address, payment_method, notes, subtotal, shipping, total) 
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
-    $stmt->bind_param('issssssdddd', $uid, $name, $email, $phone, $city, $address, $pay, $notes, $subtotal, $shipping, $total);
+    $stmt->bind_param('isssssssddd', $uid, $name, $email, $phone, $city, $address, $pay, $notes, $subtotal, $shipping, $total);
     $stmt->execute();
     $oid = $conn->insert_id;
 
@@ -347,14 +347,12 @@ foreach ($cartRows as $r) {
       </label>
       <label>
         <input type="radio" name="pay" value="card" onchange="toggleCardDetails()">
-        Credit Card
+        Card (demo only)
       </label>
     </div>
 
     <div id="card-details" style="display: none; background: #fff5f8; padding: 20px; border-radius: 12px; border: 1px dashed #d94b78;">
-      <input placeholder="Card Number"><br><br>
-      <input placeholder="MM / YY"><br><br>
-      <input placeholder="CVV">
+      <p>Demo only. No payment is processed and no card details are required.</p>
     </div>
   </div>
 

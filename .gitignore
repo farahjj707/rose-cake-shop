@@ -1,7 +1,7 @@
-config.php
-smtp_config.php
-oauth_config.php
-schema.sql
 uploads/
+.idea/
 .vscode/
 .env
+.env.*
+!.env.example
+*.log
