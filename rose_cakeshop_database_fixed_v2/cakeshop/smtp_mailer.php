@@ -11,12 +11,12 @@ function smtp_cmd($fp, string $cmd, array $okCodes): string {
     fwrite($fp, $cmd . "\r\n");
     $resp = smtp_read($fp);
     $code = (int)substr($resp, 0, 3);
-    if (!in_array($code, $okCodes, true)) throw new Exception("SMTP error after $cmd: $resp");
+    if (!in_array($code, $okCodes, true)) throw new Exception("SMTP request failed (status $code)");
     return $resp;
 }
 function send_reset_code_email(string $toEmail, string $toName, string $code): bool {
     require __DIR__ . '/smtp_config.php';
-    if (str_contains($SMTP_USER, 'PUT_YOUR') || str_contains($SMTP_PASS, 'PUT_')) {
+    if (!$SMTP_USER || !$SMTP_PASS) {
         throw new Exception('SMTP is not configured. Edit smtp_config.php first.');
     }
     $fp = stream_socket_client("ssl://{$SMTP_HOST}:{$SMTP_PORT}", $errno, $errstr, 30);
